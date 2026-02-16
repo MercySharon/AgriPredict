@@ -1,0 +1,111 @@
+
+<!--    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Market Price Prediction</title>
+    </head>
+    <body style="font-family:Arial; text-align:center; margin-top:100px;">
+        <h2>Market Price Prediction</h2>
+        <p>This module predicts future crop prices using historical market data.</p>
+        <p><i>Module under development</i></p>
+    
+        <a href="/">⬅ Back to Home</a>
+    </body>
+    </html>
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Market Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f8;
+        }
+        .container {
+            width: 420px;
+            margin: 80px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        select, input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8f5e9;
+            text-align: center;
+            font-size: 18px;
+        }
+        a {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Market Price Prediction</h2>
+
+    <form method="POST">
+
+        <label>Commodity</label>
+        <select name="commodity" required>
+            <option value="">Select Commodity</option>
+            {% for c in commodities %}
+                <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+
+        <label>State</label>
+        <select name="state" required>
+            <option value="">Select State</option>
+            {% for s in states %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Market</label>
+        <select name="market" required>
+            <option value="">Select Market</option>
+            {% for m in markets %}
+                <option value="{{ m }}">{{ m }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Month</label>
+        <input type="number" name="month" min="1" max="12" required>
+
+        <label>Year</label>
+        <input type="number" name="year" min="2000" max="2035" required>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <strong>Predicted Modal Price:</strong><br>
+        ₹ {{ prediction }} / Quintal
+    </div>
+    {% endif %}
+
+    <a href="/">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>
+
